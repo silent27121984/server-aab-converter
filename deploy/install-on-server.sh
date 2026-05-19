@@ -72,7 +72,31 @@ else
 fi
 
 cd "$INSTALL_DIR"
-npm install --omit=dev
+
+npm_install_with_retry() {
+  local attempt registry_arg=""
+  if [[ -n "${NPM_REGISTRY:-}" ]]; then
+    registry_arg="--registry=$NPM_REGISTRY"
+  fi
+  npm config set fetch-timeout 600000 >/dev/null 2>&1 || true
+  npm config set fetch-retries 5 >/dev/null 2>&1 || true
+  for attempt in 1 2 3; do
+    echo "==> npm install (attempt $attempt/3)..."
+    if npm install --omit=dev $registry_arg; then
+      return 0
+    fi
+    echo "==> npm failed, retry in 10s..."
+    sleep 10
+  done
+  echo "==> npm install failed. Try manually:"
+  echo "    NPM_REGISTRY=https://registry.npmmirror.com sudo -E bash deploy/install-on-server.sh"
+  return 1
+}
+
+if [[ ! -d node_modules/express ]]; then
+  npm_install_with_retry
+fi
+
 bash scripts/get-bundletool.sh 1.15.6
 mkdir -p work/uploads keystore
 
