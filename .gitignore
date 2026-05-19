@@ -1,0 +1,9 @@
+node_modules/
+work/
+bundletool/*.jar
+.env
+.env.*
+!.env.example
+keystore/
+*.log
+.DS_Store

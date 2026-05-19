@@ -1,0 +1,20 @@
+[Unit]
+Description=EasyApkTool AAB Converter (bundletool)
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/root/server-aab-converter
+EnvironmentFile=/root/server-aab-converter/.env
+ExecStart=/usr/bin/node src/index.js
+Restart=always
+RestartSec=5
+# Runs from /root/server-aab-converter (same layout as other services on this VPS)
+User=root
+Group=root
+
+# Large AAB uploads
+LimitNOFILE=65536
+
+[Install]
+WantedBy=multi-user.target

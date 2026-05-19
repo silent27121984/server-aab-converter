@@ -1,0 +1,17 @@
+services:
+  aab-converter:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8082:8080"
+    environment:
+      PORT: "8080"
+      WORK_DIR: /app/work
+      BUNDLETOOL_JAR: /app/bundletool/bundletool-all-1.15.6.jar
+      SIGNING_ENABLED: "true"
+      KEYSTORE_PATH: /app/keystore/debug.keystore
+      KEY_ALIAS: androiddebugkey
+      KEYSTORE_PASSWORD: android
+      KEY_PASSWORD: android
+    volumes:
+      - ./work:/app/work

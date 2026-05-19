@@ -1,0 +1,29 @@
+{
+  "name": "aab-converter-server",
+  "version": "1.0.0",
+  "description": "HTTP сервер для конвертации AAB -> APKS/Universal APK с использованием bundletool",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "nodemon src/index.js"
+  },
+  "dependencies": {
+    "adm-zip": "^0.5.10",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "multer": "^1.4.5-lts.1",
+    "rimraf": "^5.0.5"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.0"
+  }
+}
+
+
+
+
+
+
+
+
+
