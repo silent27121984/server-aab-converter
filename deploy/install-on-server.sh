@@ -48,12 +48,28 @@ if [[ "$NODE_MAJOR" -lt 18 ]]; then
   fi
 fi
 
-mkdir -p "$INSTALL_DIR"
-rsync -a --delete \
-  --exclude node_modules \
-  --exclude work \
-  --exclude .env \
-  "$SRC_DIR/" "$INSTALL_DIR/"
+SRC_REAL="$(cd "$SRC_DIR" && pwd -P)"
+INSTALL_REAL="$(mkdir -p "$INSTALL_DIR" && cd "$INSTALL_DIR" && pwd -P)"
+
+if [[ "$SRC_REAL" != "$INSTALL_REAL" ]]; then
+  if command -v rsync >/dev/null 2>&1; then
+    rsync -a --delete \
+      --exclude node_modules \
+      --exclude work \
+      --exclude .env \
+      "$SRC_DIR/" "$INSTALL_DIR/"
+  else
+    echo "==> rsync not found, installing..."
+    apt-get install -y rsync
+    rsync -a --delete \
+      --exclude node_modules \
+      --exclude work \
+      --exclude .env \
+      "$SRC_DIR/" "$INSTALL_DIR/"
+  fi
+else
+  echo "==> In-place install ($INSTALL_REAL), skipping file copy"
+fi
 
 cd "$INSTALL_DIR"
 npm install --omit=dev
